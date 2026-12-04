@@ -166,7 +166,7 @@ services:
 
   triton-server:
     extends: gpu-service
-    image: nvcr.io/nvidia/tritonserver:26.05-py3
+    image: nvcr.io/nvidia/tritonserver:26.07-py3
     ipc: "service:zenoh-router"
     environment:
       - CUDA_VISIBLE_DEVICES=0
@@ -183,7 +183,7 @@ services:
       interval: 2s
       timeout: 5s
       retries: 15
-      start_period: 120s
+      start_period: 600s # first start may build TensorRT engines
 
   zenoh-router:
     image: rwthika/ros2:jazzy-ros-base-alternative-rmw
