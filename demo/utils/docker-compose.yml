@@ -63,7 +63,7 @@ services:
     extends:
       file: ../../utils/compose/docker-compose.template.yml
       service: ros2-service
-    image: ghcr.io/openads-project/ros2_graph_export:v1.0.0
+    image: ghcr.io/openads-project/ros2_graph_export:v1.0.1
     command:
       - /bin/bash
       - -ic
