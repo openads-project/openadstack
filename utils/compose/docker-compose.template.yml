@@ -186,7 +186,7 @@ services:
       start_period: 120s
 
   zenoh-router:
-    image: rwthika/ros2:jazzy-ros-base-alternative-rmw
+    image: rwthika/ros2:jazzy-ros-base-v26.11b
     restart: ${RESTART_POLICY:-no}
     environment:
       RMW_IMPLEMENTATION: rmw_zenoh_cpp
