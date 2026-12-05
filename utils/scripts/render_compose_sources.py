@@ -292,8 +292,14 @@ def oci_source_url(uri: str) -> str:
     if not separator or not ref:
         raise ValueError(f"unsupported compose OCI reference: {uri}")
 
+    deployment = ""
     if repository.endswith("/compose"):
         repository = repository.removesuffix("/compose")
+    elif "/compose/" in repository:
+        # `<repository>/compose/<deployment>:<ref>` is published from
+        # `deployment/compose/docker-compose.<deployment>.yml`; the artifact name
+        # normalizes `_` to `-`, so link the folder instead of guessing the file.
+        repository, _, deployment = repository.rpartition("/compose/")
     elif repository.startswith("ghcr.io/") and ref.startswith("compose-"):
         # Backwards-compatible support for `<repository>:compose-<ref>`.
         ref = ref.removeprefix("compose-")
@@ -304,18 +310,14 @@ def oci_source_url(uri: str) -> str:
     if not separator or not project or not ref:
         raise ValueError(f"unsupported compose OCI reference: {uri}")
 
+    path = "tree" if deployment else "blob"
+    file = "" if deployment else "/docker-compose.yml"
+
     if registry == "ghcr.io" and project.count("/") == 1:
-        return (
-            f"https://github.com/{project}/blob/{ref}"
-            "/deployment/compose/docker-compose.yml"
-        )
+        return f"https://github.com/{project}/{path}/{ref}/deployment/compose{file}"
 
     if registry == "gitlab.ika.rwth-aachen.de:5050":
-        return (
-            f"https://gitlab.ika.rwth-aachen.de/{project}"
-            f"/-/blob/{ref}"
-            "/deployment/compose/docker-compose.yml"
-        )
+        return f"https://gitlab.ika.rwth-aachen.de/{project}/-/{path}/{ref}/deployment/compose{file}"
 
     raise ValueError(f"unsupported compose OCI reference: {uri}")
 
