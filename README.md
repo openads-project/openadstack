@@ -50,8 +50,9 @@ OpenADStack is usually part of a larger deployment composition, for example with
     ```
 
 > [!NOTE]
-> The extended demo requires an NVIDIA GPU with compute capability 8.0 or higher, and additional disk
-> space of 14GB for its larger bag files.
+> The extended demo requires an NVIDIA GPU with compute capability 8.0 or higher, a host NVIDIA driver
+> compatible with CUDA 13.3 or newer, and additional disk space of 14GB for its larger bag files. On the
+> first start, Triton builds TensorRT engines for the detection model, which can take several minutes.
 
 > [!NOTE]
 > On machines with multiple GPUs where the display is not driven by the NVIDIA GPU (e.g., laptops with hybrid graphics), run `export __GLX_VENDOR_LIBRARY_NAME=nvidia` before starting the demo so that RViz renders on the NVIDIA GPU.
