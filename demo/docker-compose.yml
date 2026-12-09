@@ -17,11 +17,12 @@ services:
       service: triton-server
     volumes:
       - type: image
-        source: ghcr.io/openads-project/point_cloud_object_detection/model:v1.0.0
+        source: ghcr.io/openads-project/point_cloud_object_detection/model:v1.1.0-onnx-int8
         image:
           subpath: models
         target: /models
         read_only: true
+      - triton-engine-cache:/trt-engine-cache
 
   # localization
   localization.lanelet2-map-server:
@@ -51,7 +52,7 @@ services:
     volumes:
       - ./point_cloud_object_detection/params.yml:/docker-ros/ws/install/point_cloud_object_detection/share/point_cloud_object_detection/config/params.yml
       - type: image
-        source: ghcr.io/openads-project/point_cloud_object_detection/model:v1.0.0
+        source: ghcr.io/openads-project/point_cloud_object_detection/model:v1.1.0-onnx-int8
         image:
           subpath: models
         target: /models
@@ -128,3 +129,6 @@ services:
           subpath: mesh
         target: /mesh
         read_only: true
+
+volumes:
+  triton-engine-cache:
