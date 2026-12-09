@@ -54,6 +54,9 @@ OpenADStack is usually part of a larger deployment composition, for example with
 > space of 14GB for its larger bag files.
 
 > [!NOTE]
+> The basic demo also runs without a GPU: start it with `GPU=none docker compose up -d` or set `GPU=none` in `demo/.env`. RViz then renders on the CPU.
+
+> [!NOTE]
 > On machines with multiple GPUs where the display is not driven by the NVIDIA GPU (e.g., laptops with hybrid graphics), run `export __GLX_VENDOR_LIBRARY_NAME=nvidia` before starting the demo so that RViz renders on the NVIDIA GPU.
 
 - **Stop** the demo with:
