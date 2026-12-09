@@ -10,7 +10,7 @@ services:
     extends:
       file: ../../utils/compose/docker-compose.template.yml
       service: ros2-gpu-x11-service
-    image: ghcr.io/openads-project/monitoring:v26.10.20
+    image: ghcr.io/openads-project/monitoring:latest
     environment:
       # --- name ------
       # NAMESPACE: /
