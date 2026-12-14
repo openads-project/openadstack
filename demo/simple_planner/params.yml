@@ -14,8 +14,10 @@
     n_states: 51                    # number of states in published trajectory
     interpolation_type: 1           # 0: linear, 1: cubic spline
     v_ref: -1.0                     # reference velocity (m/s). Set to '-1.0' to use velocity from route.
+    v_offset: 0.0                   # offset added to the reference velocity (m/s); may be negative
     a_decel: -1.0                   # desired deceleration for braking at stop lines or end of route (m/s^2) - must be < 0.0
-    a_max_decel: -4.0               # maximum deceleration for safe-stop trajectories (m/s^2) - must be < 0.0 and <= a_decel
+    a_max_decel: -4.0               # maximum deceleration for safe-stop trajectories and for stop points that cannot be reached with a_decel (m/s^2) - must be < 0.0 and <= a_decel
+    stop_move_up_distance: 2.0      # while standing, keep standing until the next stop point is more than this distance ahead (m)
     trigger_turn_signals: False     # true: planner will request turn signal services; false: planner will not trigger turn signals
 
     #### grid map parameters
@@ -46,6 +48,7 @@
     object_velocity_release_step: 0.5  # maximum velocity increase per cycle after hysteresis cleared object conflicts (m/s)
     object_standstill_speed_threshold: 0.2  # publish standstill if object avoidance would require a lower speed cap (m/s)
     object_velocity_release_hysteresis_cycles: 3  # number of conflict-free cycles required before increasing the remembered object speed cap
+    object_stop_speed_threshold: 2.0  # objects slower than this (now or on average over their prediction, or without prediction) get a stop point in front of the conflict instead of a speed cap (m/s)
     publish_object_interaction_markers: True  # publish RViz markers for the conflict explaining the final speed reduction
 
     #### lane change parameters

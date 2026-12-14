@@ -17,7 +17,7 @@ services:
       service: triton-server
     volumes:
       - type: image
-        source: ghcr.io/openads-project/point_cloud_object_detection/model:v1.1.0-onnx-int8
+        source: ghcr.io/openads-project/point_cloud_object_detection/model:v1.1.1-onnx-fp16
         image:
           subpath: models
         target: /models
@@ -52,7 +52,7 @@ services:
     volumes:
       - ./point_cloud_object_detection/params.yml:/docker-ros/ws/install/point_cloud_object_detection/share/point_cloud_object_detection/config/params.yml
       - type: image
-        source: ghcr.io/openads-project/point_cloud_object_detection/model:v1.1.0-onnx-int8
+        source: ghcr.io/openads-project/point_cloud_object_detection/model:v1.1.1-onnx-fp16
         image:
           subpath: models
         target: /models

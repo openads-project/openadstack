@@ -60,10 +60,8 @@ generated directory can then be used as the Docker build context described
 below.
 
 ## Build a bag image
-
-Each bag is packaged as a separate, Alpine-based data image. The Rosbag
-directory itself must be used as the Docker build context and must contain
-`metadata.yaml` at its root:
+ Each bag is packaged as a separate image based on
+`ghcr.io/openads-project/monitoring`, which provides the ROS 2 runtime for `ros2 bag play`. The Rosbag directory itself must be used as the Docker build context and must contain `metadata.yaml` at its root:
 
 ```text
 <rosbag-directory>/
@@ -76,19 +74,19 @@ the bag:
 
 | Bag variant | Image |
 | --- | --- |
-| Basic demo | `ghcr.io/openads-project/openadstack/demo-data:basic_v1.0.0` |
-| Extended demo | `ghcr.io/openads-project/openadstack/demo-data:extended_v1.0.0` |
-| Full bag | `ghcr.io/openads-project/openadstack/demo-data:full_v1.0.0` |
+| Basic demo | `ghcr.io/openads-project/openadstack/demo-data:basic_v1.0.1` |
+| Extended demo | `ghcr.io/openads-project/openadstack/demo-data:extended_v1.0.1` |
+| Full bag | `ghcr.io/openads-project/openadstack/demo-data:full_v1.0.1` |
 
 ```bash
 docker build \
   --file Dockerfile \
-  --tag ghcr.io/openads-project/openadstack/demo-data:basic_v1.0.0 \
+  --build-arg VERSION=basic_v1.0.1 \
+  --tag ghcr.io/openads-project/openadstack/demo-data:basic_v1.0.1 \
   /absolute/path/to/rosbag-directory
 ```
 
-For the other variants, replace both the image name and the Rosbag directory
-with the corresponding values from the table.
+For the other variants, replace the version, the image name and the Rosbag directory with the corresponding values from the table.
 
 During the build, the contents of the Rosbag directory are copied directly into
 `/data`. The build fails if `metadata.yaml` is missing. The resulting image has
@@ -100,7 +98,3 @@ this structure:
 └── <storage-file>.db3  # or .mcap
 ```
 
-> [!NOTE]
-> These are data-only images and do not contain ROS 2. A service that executes
-> `ros2 bag play` must provide the ROS runtime separately and consume the files
-> from `/data`.

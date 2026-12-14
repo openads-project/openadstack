@@ -65,6 +65,7 @@
     output_stamp_mode: "earliest"
     feature_calibration:
       enable: false # Continuously map follower feature distributions to the pooled, unchanged leader distribution
+      reset_on_time_jump: true # Clear calibration samples and mappings on backward ROS-time jumps
       mode: distribution # Continuous quantile-distribution mapping; currently the only supported mode
       field: reflectivity # Scalar field to calibrate, typically reflectivity or intensity
       # leading_inputs: ["/drivers/ouster_lidar_fl/points"] # Empty by default; configure reference topics from input_topics when enabling calibration.

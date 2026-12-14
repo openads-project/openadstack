@@ -1,5 +1,5 @@
 include:
-  - oci://ghcr.io/openads-project/ros2-trace-analysis/compose:v1.0.0
+  - oci://ghcr.io/openads-project/ros2-trace-analysis/compose:v1.0.1
 
 services:
 

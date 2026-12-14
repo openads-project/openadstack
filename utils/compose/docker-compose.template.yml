@@ -186,8 +186,9 @@ services:
       start_period: 600s # first start may build TensorRT engines
 
   zenoh-router:
-    image: rwthika/ros2:jazzy-ros-base-alternative-rmw
-    restart: ${RESTART_POLICY:-no}
+    extends:
+      service: base-service
+    image: rwthika/ros2:jazzy-ros-base-v26.11b
     environment:
       RMW_IMPLEMENTATION: rmw_zenoh_cpp
       RUST_LOG: zenoh=info,zenoh_transport=debug

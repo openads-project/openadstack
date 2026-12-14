@@ -2,7 +2,7 @@
   ros__parameters:
     ll2_map_server_name: /localization/lanelet2_map_server
     lanelet_match_max_distance_m: 0.1
-    lanelet_match_max_yaw_diff_rad: 1.57079632679
+    lanelet_match_max_yaw_diff_deg: 45.0
     prediction_horizon_s: 8.0
     prediction_sample_interval_s: 0.5
     unmatched_object_prediction_mode: static
@@ -20,7 +20,8 @@
       enable: true                              # stop objects at yield lines for conflicting priority traffic
     following:
       enable: true                              # slow objects down behind leaders ahead on their routes, i.e. other objects and ego
-      min_distance_m: 2.0                       # minimum distance that objects keep to the rear of their leader
+      min_distance_m: 1.0                       # minimum distance that objects keep to the rear of their leader
     lane_coverage_matching:
       enable: true                              # match objects to their nearest lanelets if enough of their area lies on the lanelet sequence of it
       min_coverage: 0.55                        # minimum share of the footprint on the lanelet and its predecessors and successors
+      unusable_area_min_speed_mps: 2.0          # from this speed, footprint on lanelets the object may not use (e.g. a bicycle lane for a car) counts as covered
