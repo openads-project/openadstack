@@ -57,6 +57,12 @@ Start the basic demo without perception:
 export COMPOSE_PROFILES=demo-basic && docker compose up -d
 ```
 
+The basic demo also runs on machines without an NVIDIA GPU. Set `GPU=none` in `demo/.env` or in the shell before starting it, and RViz renders on the CPU instead:
+
+```bash
+export COMPOSE_PROFILES=demo-basic GPU=none && docker compose up -d
+```
+
 Alternatively, start the extended demo including perception:
 
 ```bash
